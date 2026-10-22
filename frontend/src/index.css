@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@400;500;600&family=Lakki+Reddy&display=swap");
+
+:root {
+  --slate: #2c3a42;
+  --chalk: #ecebe5;
+  --chalk-dim: #a9b3b8;
+  --gold: #f3b93a;
+  --sky: #8fcbe6;
+  --rose: #f08c9c;
+  --wood: #7a4e2d;
+  --wood-light: #a3703f;
+  --hand: "Lakki Reddy", "Noto Sans Telugu", cursive;
+  --body: "Hind Guntur", "Noto Sans Telugu", "Nirmala UI", sans-serif;
+  --scribble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--chalk);
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.07) 0 2px, transparent 2px 7px),
+    #5b3d27;
+}
+
+/* The whole app is a school slate (పలక) in a wooden frame */
+.app {
+  max-width: 780px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border: 16px solid var(--wood-light);
+  box-shadow: inset 0 0 0 3px var(--wood), inset 0 0 70px rgba(0,0,0,.4);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255,255,255,.08), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(255,255,255,.05), transparent 50%),
+    var(--slate);
+}
+
+header { padding: 22px 28px 6px; }
+
+h1 {
+  margin: 0;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  line-height: 1.3;
+}
+.tagline { margin: 0 0 14px; color: var(--chalk-dim); }
+
+/* One moment of motion: the title is "written" once on load */
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: write 1.3s ease-out both; }
+  @keyframes write {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+}
+
+.grades { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.grades-label { margin-right: 6px; color: var(--chalk-dim); }
+.grade {
+  width: 38px; height: 38px;
+  font: inherit; color: var(--chalk);
+  background: transparent;
+  border: 2px solid var(--chalk-dim);
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  cursor: pointer;
+}
+.grade[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(243,185,58,.14);
+}
+
+.tabs {
+  display: flex; gap: 26px;
+  padding: 16px 28px 0;
+  border-bottom: 2px dashed rgba(236,235,229,.25);
+}
+.tab {
+  padding: 2px 2px 6px;
+  font-family: var(--hand); font-size: 1.45rem;
+  color: var(--chalk-dim);
+  background: none; border: 0; border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+.tab.active { color: var(--chalk); border-bottom-color: var(--gold); }
+
+.chat {
+  flex: 1;
+  padding: 22px 28px;
+  display: flex; flex-direction: column; gap: 20px;
+  overflow-wrap: anywhere;
+}
+
+.welcome h2 {
+  margin: 8px 0 12px;
+  font-family: var(--hand); font-weight: 400; font-size: 1.9rem;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip {
+  padding: 6px 18px;
+  font: inherit; color: var(--sky);
+  background: transparent;
+  border: 2px dashed var(--sky);
+  border-radius: var(--scribble);
+  cursor: pointer;
+}
+.hint { margin: 0; color: var(--chalk-dim); }
+
+.bubble.student {
+  align-self: flex-end; max-width: 85%;
+  padding: 6px 20px;
+  color: var(--sky);
+  border: 2px solid var(--sky);
+  border-radius: var(--scribble);
+}
+.bubble.bot { align-self: flex-start; color: var(--chalk-dim); }
+
+/* Answers are written straight on the slate, no boxes */
+.card {
+  max-width: 38em;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--chalk);
+}
+.card p { margin: 0 0 10px; }
+.card h3 {
+  margin: 16px 0 4px;
+  font-family: var(--hand); font-weight: 400; font-size: 1.4rem;
+  color: var(--gold);
+}
+.card ul { margin: 4px 0; padding-left: 20px; }
+.sources { margin: 6px 0 14px; font-size: .92rem; color: var(--sky); }
+
+.quiz { margin-top: 16px; padding-top: 14px; border-top: 2px dashed rgba(236,235,229,.28); }
+.quiz-q { margin: 0 0 8px; font-family: var(--hand); font-size: 1.3rem; color: var(--gold); }
+.option {
+  display: block; width: 100%;
+  margin: 8px 0; padding: 8px 16px;
+  text-align: left; font: inherit; color: var(--chalk);
+  background: transparent;
+  border: 2px solid var(--chalk-dim);
+  border-radius: 14px 40px 16px 36px / 36px 16px 40px 14px;
+  cursor: pointer;
+}
+.option:hover:not(:disabled) { border-color: var(--gold); }
+.option:disabled { cursor: default; }
+.option.right { color: var(--gold); border-color: var(--gold); background: rgba(243,185,58,.12); }
+.option.right::after { content: "  ✓"; }
+.option.wrong {
+  color: var(--rose); border-color: var(--rose);
+  text-decoration: line-through; text-decoration-thickness: 2px;
+}
+.feedback { margin: 10px 0 0; font-family: var(--hand); font-size: 1.25rem; }
+
+footer {
+  display: flex; align-items: flex-end; gap: 14px;
+  padding: 14px 28px 24px;
+  border-top: 2px dashed rgba(236,235,229,.25);
+}
+footer input {
+  flex: 1; padding: 8px 2px;
+  font: inherit; color: var(--chalk);
+  background: transparent;
+  border: 0; border-bottom: 2px solid var(--chalk-dim); border-radius: 0;
+}
+footer input::placeholder { color: var(--chalk-dim); }
+footer input:focus { outline: 0; border-bottom-color: var(--gold); }
+
+footer button, .primary {
+  padding: 4px 22px;
+  font-family: var(--hand); font-size: 1.3rem;
+  color: var(--gold); background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: var(--scribble);
+  cursor: pointer;
+}
+.primary { align-self: flex-start; }
+.primary:disabled { opacity: .4; cursor: not-allowed; }
+.chip:hover, .grade:hover, footer button:hover, .primary:hover:not(:disabled) {
+  background: rgba(243,185,58,.14);
+}
+
+input[type="file"] { color: var(--chalk-dim); font: inherit; }
+input[type="file"]::file-selector-button {
+  margin-right: 12px; padding: 4px 16px;
+  font: inherit; color: var(--sky);
+  background: transparent;
+  border: 2px dashed var(--sky); border-radius: var(--scribble);
+  cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .app { border-width: 8px; }
+  header, .tabs, .chat, footer { padding-left: 16px; padding-right: 16px; }
+}

@@ -1,0 +1,11 @@
+.env
+**/.env
+venv/
+node_modules/
+__pycache__/
+backend/books/
+backend/pages/
+backend/test.txt
+backend/test_mupdf.txt
+backend/debug_out.txt
+dist/
